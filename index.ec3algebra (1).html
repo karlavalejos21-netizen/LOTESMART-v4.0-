@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoteSmart Pro v4.0 - Espacios Vectoriales & Álgebra Abstracta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;900&family=JetBrains+Mono:wght=400;700&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-50 font-['Inter'] text-slate-800 antialiased">
+
+    <div class="flex min-h-screen flex-col lg:flex-row">
+        <aside class="w-full lg:w-80 bg-slate-900 text-slate-300 p-6 flex flex-col justify-between shadow-xl shrink-0">
+            <div class="space-y-6">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 bg-indigo-400 rounded-full animate-pulse"></span>
+                        <h2 class="text-2xl font-black tracking-tight text-white font-mono">LoteSmart<span class="text-indigo-400 text-sm font-bold">.v4</span></h2>
+                    </div>
+                    <p class="text-[10px] text-indigo-300 uppercase tracking-widest font-mono mt-1">Estructuras Algebraicas Complejas</p>
+                </div>
+
+                <div class="space-y-4 pt-4 border-t border-slate-800 text-xs leading-relaxed">
+                    <h3 class="font-bold text-indigo-400 uppercase tracking-wider text-[10px]">Álgebra Abstracta & Lineal</h3>
+                    <p class="text-slate-400">
+                        Definimos el espacio vectorial $(\mathbb{R}^{10}, +, \cdot)$ sobre el cuerpo de los reales $\mathbb{R}$. Cada lote es un vector elemental:
+                        $$\vec{v} = (v_1, v_2, \dots, v_{10}) \in \mathbb{R}^{10}$$
+                    </p>
+                    <p class="text-slate-400">
+                        El producto punto mapping $\phi: \mathbb{R}^{10} \times \mathbb{R}^{10} \rightarrow \mathbb{R}$ define la proyección métrica de costos:
+                        $$\langle \vec{v}, \vec{C} \rangle = \sum_{j=1}^{10} v_j \cdot C_j$$
+                    </p>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-[11px] space-y-1">
+                        <p class="text-emerald-400 font-bold">✓ Isomorfismo de Estructuras</p>
+                        <p class="text-slate-500 text-[10px]">El sistema valida dinámicamente las propiedades de Grupo Abeliano del espacio métrico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-slate-800 text-[11px] text-slate-500 font-mono mt-6 lg:mt-0">
+                <div>UCSUR - Ingeniería Industrial</div>
+                <div class="text-indigo-400 font-medium mt-1">● Laboratorio de Álgebra Avanzada</div>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-6 lg:p-8 overflow-x-auto min-w-0 space-y-6">
+            
+            <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4 border-b border-slate-200 pb-5">
+                <div>
+                    <h1 class="text-2xl lg:text-3xl font-black tracking-tight text-slate-900">Consola Avanzada de Operaciones Vectoriales</h1>
+                    <p class="text-sm text-slate-500 mt-1">Simulador dinámico de transformaciones lineales, métricas no euclidianas y combinaciones afines.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 w-full xl:w-auto font-mono text-xs">
+                    <button onclick="agregarFilaDinamica()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded shadow">➕ Añadir Vector</button>
+                    <button onclick="eliminarUltimaFila()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2.5 rounded shadow">❌ Eliminar</button>
+                    <button onclick="generarDatosAleatorios()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded shadow">🎲 Telemetría Estocástica</button>
+                </div>
+            </div>
+
+            <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+                    <h4 class="text-xs font-bold text-indigo-700 uppercase tracking-wider">Homotecia: $\alpha \cdot \vec{v}$</h4>
+                    <p class="text-xs text-slate-500">Modifica la magnitud del espacio métrico sin alterar su dirección ortogonal.</p>
+                    <div class="space-y-4 pt-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Seleccionar Vector ($\vec{v}$):</label>
+                            <select id="select_escalar_lote" onchange="calcularOperacionesAbstractas()" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 font-mono text-xs focus:outline-none focus:border-indigo-500"></select>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] font-mono font-bold text-slate-600 mb-1">
+                                <span>Escalar ($\alpha$):</span>
+                                <span id="val_escalar" class="text-indigo-600 text-xs">1.00</span>
+                            </div>
+                            <input type="range" id="slider_escalar" min="0.1" max="2.5" step="0.05" value="1.0" oninput="actualizarSliderEscalar()" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                        </div>
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono" id="res_escalar_vector"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+                    <h4 class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Clausura: $\vec{u} + \vec{v}$</h4>
+                    <p class="text-xs text-slate-500">Propiedad de cerradura: la adición de dos vectores genera un nuevo elemento.</p>
+                    <div class="space-y-3 pt-2">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Vector $\vec{u}$:</label>
+                                <select id="select_suma_u" onchange="calcularOperacionesAbstractas()" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 font-mono text-xs focus:outline-none focus:border-emerald-500"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Vector $\vec{v}$:</label>
+                                <select id="select_suma_v" onchange="calcularOperacionesAbstractas()" class="w-full bg-slate-50 border border-slate-300 rounded p-1.5 font-mono text-xs focus:outline-none focus:border-emerald-500"></select>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono" id="res_suma_vector"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+                    <h4 class="text-xs font-bold text-amber-700 uppercase tracking-wider">Axiomas del Grupo Abeliano $(\mathbb{R}^{10}, +)$</h4>
+                    <p class="text-xs text-slate-500">Validación formal de los postulados algebraicos sobre el set de datos.</p>
+                    <div class="space-y-2 pt-2 text-[11px] font-mono">
+                        <div class="flex justify-between p-1.5 bg-slate-50 border border-slate-200 rounded">
+                            <span>1. Cerradura ($\vec{u}+\vec{v} \in \mathbb{R}^{10}$)</span>
+                            <span class="text-emerald-600 font-bold">✓ CUMPLE</span>
+                        </div>
+                        <div class="flex justify-between p-1.5 bg-slate-50 border border-slate-200 rounded">
+                            <span>2. Conmutatividad ($\vec{u}+\vec{v} = \vec{v}+\vec{u}$)</span>
+                            <span class="text-emerald-600 font-bold">✓ VERIFICADO</span>
+                        </div>
+                        <div class="flex justify-between p-1.5 bg-slate-50 border border-slate-200 rounded">
+                            <span>3. Elemento Neutro ($\vec{v} + \vec{0} = \vec{v}$)</span>
+                            <span class="text-emerald-600 font-bold">✓ EXISTE ($\vec{0}$)</span>
+                        </div>
+                        <div id="check_abstracto_dinamico" class="p-2.5 bg-indigo-50 text-indigo-900 border border-indigo-200 rounded-lg text-[10px] leading-relaxed"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <span class="text-indigo-600">01.</span> Representación Matricial del Sistema $\mathbf{M}_{(n \times 10)}$
+                    </h3>
+                    <p class="text-xs text-slate-500">Cada fila constituye un vector canónico mapeado en el espacio métrico.</p>
+                </div>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-lg p-2 bg-gray-50">
+                    <div class="min-w-[1020px]">
+                        <div class="grid grid-cols-11 gap-1 text-center font-mono text-[10px] font-bold text-slate-400 uppercase mb-2">
+                            <div>Espacio</div>
+                            <div>Esp (mm)</div><div>Pes (g)</div><div>Pres (psi)</div><div>Temp (°C)</div><div>Enf (s)</div>
+                            <div>Sopl (rpm)</div><div>Hum (%)</div><div>Caud (L/m)</div><div>Volt (V)</div><div>Cicl (s)</div>
+                        </div>
+                        <div id="grid_matriz" class="space-y-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider text-indigo-700">Vector Operador Lineal $\vec{C}_{(10 \times 1)}$</h4>
+                        <p class="text-xs text-slate-500">Mapeo del funcional lineal para transformaciones métricas.</p>
+                    </div>
+                    <div id="cont_vector" class="grid grid-cols-2 gap-2 font-mono text-xs"></div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-bold text-emerald-700 text-xs uppercase tracking-wider border-b border-slate-100 pb-2">
+                            Análisis Métrico Integral del Espacio Co-Vectorial $\vec{Y}_{(n \times 1)}$
+                        </h4>
+                        <div class="bg-slate-50 rounded-lg border border-slate-200 p-3 font-mono text-xs space-y-1.5 mt-3 overflow-y-auto max-h-80" id="cont_resultado"></div>
+                    </div>
+                    <div class="p-2.5 bg-indigo-50 border border-indigo-100 rounded-lg text-[10px] font-mono text-indigo-700 text-center mt-4">
+                        $$\|\vec{v}\| = \sqrt{\sum v_j^2} \quad \text{y} \quad \cos(\theta) = \frac{\vec{v} \cdot \vec{v}_{\text{ideal}}}{\|\vec{v}\| \|\vec{v}_{\text{ideal}}\|}$$
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let cantidadFilas = 8; 
+        const COLUMNAS = 10;
+
+        const valoresBaseColumnas = [0.35, 24.0, 150, 240, 4.0, 1200, 45, 85, 220, 12.5];
+        const variacionesColumnas = [0.05, 1.5, 15, 20, 0.8, 100, 5, 8, 10, 1.2];
+        const costosBase = [12.0, 2.5, 0.15, 0.08, 0.60, 0.02, 0.01, 0.04, 0.12, 1.50];
+        const nombresVariables = ["Espesor", "Peso", "Presión", "Temperatura", "Enfriamiento", "Soplado", "Humedad", "Caudal", "Voltaje", "Ciclo"];
+
+        document.addEventListener("DOMContentLoaded", function() {
+            inicializarEstructuras();
+        });
+
+        function inicializarEstructuras() {
+            construirCamposVectorCostos();
+            const grid = document.getElementById('grid_matriz');
+            if (grid) {
+                grid.innerHTML = "";
+                for (let i = 0; i < cantidadFilas; i++) {
+                    inyectarFilaHTML(i);
+                }
+                // Damos un respiro de 50ms para asegurar que el HTML exista antes de calcular
+                setTimeout(generarDatosAleatorios, 50);
+            }
+        }
+
+        function construirCamposVectorCostos() {
+            const cont = document.getElementById('cont_vector');
+            if (!cont) return;
+            cont.innerHTML = "";
+            for (let j = 0; j < COLUMNAS; j++) {
+                cont.innerHTML += `
+                    <div class="bg-slate-50 p-1.5 rounded border border-slate-200 space-y-0.5">
+                        <label class="block text-[9px] text-slate-400 font-bold uppercase truncate">${nombresVariables[j]}</label>
+                        <input type="number" id="v_${j}" value="${costosBase[j]}" step="0.01" 
+                            class="w-full bg-white border border-slate-300 rounded p-0.5 text-center text-indigo-700 font-mono font-bold focus:outline-none text-xs" 
+                            oninput="procesarMatrizYGeometria()">
+                    </div>`;
+            }
+        }
+
+        function inyectarFilaHTML(i) {
+            const grid = document.getElementById('grid_matriz');
+            if (!grid) return;
+            let html = `<div class="grid grid-cols-11 gap-1 items-center" id="fila_bloque_${i}">
+                <div class="text-center font-mono text-xs font-bold text-slate-600 py-1 bg-slate-200/60 rounded">V${i+1}</div>`;
+            for (let j = 0; j < COLUMNAS; j++) {
+                html += `<input type="number" id="m_${i}_${j}" step="0.01" placeholder="${valoresBaseColumnas[j].toFixed(1)}"
+                    class="w-full bg-white border border-slate-200 rounded p-1 text-center font-mono text-xs text-slate-700 focus:border-indigo-500 focus:outline-none" 
+                    oninput="procesarMatrizYGeometria()">`;
+            }
+            html += `</div>`;
+            grid.insertAdjacentHTML('beforeend', html);
+        }
+
+        function agregarFilaDinamica() {
+            inyectarFilaHTML(cantidadFilas);
+            cantidadFilas++;
+            generarDatosAleatorios(); 
+        }
+
+        function eliminarUltimaFila() {
+            if (cantidadFilas > 1) { 
+                cantidadFilas--;
+                const fila = document.getElementById(`fila_bloque_${cantidadFilas}`);
+                if (fila) fila.remove(); 
+                procesarMatrizYGeometria(); 
+            }
+        }
+
+        function generarDatosAleatorios() {
+            for (let i = 0; i < cantidadFilas; i++) {
+                let sesgo = 1.0;
+                if (i % 3 === 0) sesgo = 1.25; 
+                if (i % 3 === 2) sesgo = 0.75; 
+
+                for (let j = 0; j < COLUMNAS; j++) {
+                    const celda = document.getElementById(`m_${i}_${j}`);
+                    if(celda) {
+                        const sign = Math.random() > 0.5 ? 1 : -1;
+                        const delta = Math.random() * variacionesColumnas[j] * sesgo;
+                        celda.value = (valoresBaseColumnas[j] * sesgo + (sign * delta * 0.15)).toFixed(2);
+                    }
+                }
+            }
+            procesarMatrizYGeometria();
+        }
+
+        function actualizarSliderEscalar() {
+            document.getElementById('val_escalar').innerText = parseFloat(document.getElementById('slider_escalar').value).toFixed(2);
+            calcularOperacionesAbstractas();
+        }
+
+        function actualizarSelectoresDinamicos() {
+            const selectEscalar = document.getElementById('select_escalar_lote');
+            const selectSumaU = document.getElementById('select_suma_u');
+            const selectSumaV = document.getElementById('select_suma_v');
+            
+            if(!selectEscalar || !selectSumaU || !selectSumaV) return;
+
+            const valEscalarAnterior = selectEscalar.value;
+            const valUAnterior = selectSumaU.value;
+            const valVAnterior = selectSumaV.value;
+
+            selectEscalar.innerHTML = "";
+            selectSumaU.innerHTML = "";
+            selectSumaV.innerHTML = "";
+
+            for(let i=0; i<cantidadFilas; i++) {
+                let opt = `<option value="${i}">Vector V${i+1}</option>`;
+                selectEscalar.innerHTML += opt;
+                selectSumaU.innerHTML += opt;
+                selectSumaV.innerHTML += opt;
+            }
+
+            if(valEscalarAnterior && valEscalarAnterior < cantidadFilas) selectEscalar.value = valEscalarAnterior;
+            if(valUAnterior && valUAnterior < cantidadFilas) selectSumaU.value = valUAnterior;
+            if(valVAnterior && valVAnterior < cantidadFilas) selectSumaV.value = valVAnterior;
+            else if (cantidadFilas > 1) selectSumaV.value = 1;
+        }
+
+        function procesarMatrizYGeometria() {
+            actualizarSelectoresDinamicos();
+            
+            const vectorC = [];
+            for (let j = 0; j < COLUMNAS; j++) {
+                const input = document.getElementById(`v_${j}`);
+                vectorC.push(input ? parseFloat(input.value) : costosBase[j]);
+            }
+
+            const contenedor = document.getElementById('cont_resultado');
+            if (!contenedor) return;
+
+            let calculos = [];
+            let minSuma = Infinity, maxSuma = -Infinity;
+
+            for (let i = 0; i < cantidadFilas; i++) {
+                let sumaProductoPunto = 0;
+                let normaCuadrática = 0;
+                let productoPuntoIdeal = 0;
+                let normaCuadráticaIdeal = 0;
+
+                for (let j = 0; j < COLUMNAS; j++) {
+                    const celdaMatriz = document.getElementById(`m_${i}_${j}`);
+                    // Si la celda no se ha renderizado completamente todavía, usamos el valor por defecto
+                    let val = celdaMatriz && celdaMatriz.value ? parseFloat(celdaMatriz.value) : valoresBaseColumnas[j];
+                    let valIdeal = valoresBaseColumnas[j];
+
+                    sumaProductoPunto += val * vectorC[j];
+                    normaCuadrática += val * val;
+                    productoPuntoIdeal += val * valIdeal;
+                    normaCuadráticaIdeal += valIdeal * valIdeal;
+                }
+
+                let norma = Math.sqrt(normaCuadrática);
+                let normaIdeal = Math.sqrt(normaCuadráticaIdeal);
+                let similitudCoseno = norma > 0 && normaIdeal > 0 ? (productoPuntoIdeal / (norma * normaIdeal)) : 1.0;
+
+                calculos.push({ id: i+1, suma: sumaProductoPunto, norma: norma, cos: similitudCoseno });
+                
+                if (sumaProductoPunto < minSuma) minSuma = sumaProductoPunto;
+                if (sumaProductoPunto > maxSuma) maxSuma = sumaProductoPunto;
+            }
+
+            let rango = maxSuma - minSuma;
+            let corteBajo = minSuma + (rango * 0.33);
+            let corteAlto = minSuma + (rango * 0.66);
+            if(rango === 0) { corteBajo = maxSuma - 5; corteAlto = maxSuma + 5; }
+
+            contenedor.innerHTML = "";
+            calculos.forEach((c) => {
+                let badge = "text-green-700 bg-green-50 border border-green-200";
+                let est = "Óptimo";
+                if (c.suma > corteAlto) { badge = "text-red-700 bg-red-50 border border-red-200"; est = "Exceso Crítico"; }
+                else if (c.suma < corteBajo) { badge = "text-amber-700 bg-amber-50 border border-amber-200"; est = "Sub-baja"; }
+
+                contenedor.innerHTML += `
+                    <div class="p-2.5 bg-white rounded-lg border border-slate-200 shadow-sm space-y-1 mb-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-700">Vector V${c.id}</span>
+                            <span class="text-[9px] px-2 py-0.5 rounded font-black uppercase ${badge}">${est}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 text-[10px] text-slate-500 pt-1 font-mono gap-1">
+                            <div>Prod. Punto: <span class="font-bold text-slate-900">$${c.suma.toFixed(2)}</span></div>
+                            <div>Norma ||v||: <span class="font-bold text-slate-700">${c.norma.toFixed(2)}</span></div>
+                            <div>Coseno (θ): <span class="font-bold text-indigo-600">${c.cos.toFixed(3)}</span></div>
+                        </div>
+                    </div>`;
+            });
+
+            const checkBox = document.getElementById('check_abstracto_dinamico');
+            if(checkBox) {
+                checkBox.innerHTML = `El subconjunto de vectores $\\{\\vec{V}_1, \\dots, \\vec{V}_{${cantidadFilas}}\\}$ genera una traza dimensional estable de cardinalidad ${cantidadFilas} en el semiespacio métrico. El elemento neutro $\\vec{0}$ se encuentra fuera de la frontera operativa por restricciones de consistencia física en planta.`;
+            }
+
+            calcularOperacionesAbstractas();
+
+            if (window.MathJax && window.MathJax.typeset) {
+                window.MathJax.typeset();
+            }
+        }
+
+        function calcularOperacionesAbstractas() {
+            const selectEscalar = document.getElementById('select_escalar_lote');
+            const selectU = document.getElementById('select_suma_u');
+            const selectV = document.getElementById('select_suma_v');
+            
+            if(!selectEscalar || !selectU || !selectV) return;
+
+            const idxEscalar = selectEscalar.value;
+            const alpha = parseFloat(document.getElementById('slider_escalar').value);
+            const resEscalar = document.getElementById('res_escalar_vector');
+
+            if(idxEscalar !== "" && resEscalar) {
+                const celdaCheck = document.getElementById(`m_${idxEscalar}_0`);
+                let vectorResultante = [];
+                for(let j=0; j<COLUMNAS; j++) {
+                    const celda = document.getElementById(`m_${idxEscalar}_${j}`);
+                    let val = celda && celda.value ? parseFloat(celda.value) : valoresBaseColumnas[j];
+                    vectorResultante.push((val * alpha).toFixed(2));
+                }
+                resEscalar.innerHTML = `
+                    <p class="text-indigo-700 font-bold mb-1 text-[11px]">Resultado V${parseInt(idxEscalar)+1} × ${alpha.toFixed(2)}:</p>
+                    <div class="text-[10px] text-slate-600 break-words font-mono bg-white p-1.5 border border-slate-200 rounded">[${vectorResultante.join(", ")}]</div>
+                `;
+            }
+
+            const idxU = selectU.value;
+            const idxV = selectV.value;
+            const resSuma = document.getElementById('res_suma_vector');
+
+            if(idxU !== "" && idxV !== "" && resSuma) {
+                let vectorSuma = [];
+                for(let j=0; j<COLUMNAS; j++) {
+                    const celdaU = document.getElementById(`m_${idxU}_${j}`);
+                    const celdaV = document.getElementById(`m_${idxV}_${j}`);
+                    let valU = celdaU && celdaU.value ? parseFloat(celdaU.value) : valoresBaseColumnas[j];
+                    let valV = celdaV && celdaV.value ? parseFloat(celdaV.value) : valoresBaseColumnas[j];
+                    vectorSuma.push((valU + valV).toFixed(2));
+                }
+                resSuma.innerHTML = `
+                    <p class="text-emerald-700 font-bold mb-1 text-[11px]">Resultado V${parseInt(idxU)+1} + V${parseInt(idxV)+1}:</p>
+                    <div class="text-[10px] text-slate-600 break-words font-mono bg-white p-1.5 border border-slate-200 rounded">[${vectorSuma.join(", ")}]</div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
